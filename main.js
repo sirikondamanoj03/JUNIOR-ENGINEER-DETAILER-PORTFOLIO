@@ -1,17 +1,45 @@
-const menuButton = document.getElementById("menu-toggle");
-const navLinks = document.getElementById("nav-links");
 
-menuButton?.addEventListener("click", () => {
-  const isOpen = navLinks.classList.toggle("open");
-  menuButton.setAttribute("aria-expanded", String(isOpen));
-  menuButton.setAttribute("aria-label", isOpen ? "Close navigation" : "Open navigation");
+/*===== MENU SHOW Y HIDDEN=====*/
+
+const navMenu = document.getElementById('nav-menu'),
+    toggleMenu = document.getElementById('nav-toggle')
+closeMenu = document.getElementById('nav-close')
+
+
+
+/*=====SHOW =====*/
+
+toggleMenu.addEventListener('click', () => {
+    navMenu.classList.toggle('show')
+})
+
+
+
+/*=====HIDDEN =====*/
+
+closeMenu.addEventListener('click', () => {
+    navMenu.classList.remove('show')
+})
+
+
+
+/*===== REMOVE MENU=====*/
+
+const navLink = document.querySelectorAll('.nav_link')
+function linkAction() {
+    navMenu.classList.remove('show')
+}
+navLink.forEach(n => n.addEventListener('click', linkAction))
+
+
+
+/*===== Showing Active Link =====*/
+const navLinkEls = document.querySelectorAll('.nav_link');
+
+navLinkEls.forEach(navLinkEl => {
+    navLinkEl.addEventListener('click', () => {
+        document.querySelector('.active')?.classList.remove('active');
+    navLinkEl.classList.add('active');
+});
 });
 
-navLinks?.querySelectorAll("a").forEach(link => {
-  link.addEventListener("click", () => {
-    navLinks.classList.remove("open");
-    menuButton?.setAttribute("aria-expanded", "false");
-  });
-});
-
-document.getElementById("year").textContent = new Date().getFullYear();
